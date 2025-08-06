@@ -1,0 +1,13 @@
+﻿using QA_Bootcamp_2025.Objects;
+
+namespace QA_Bootcamp_2025.Instances
+{
+    public static class UserInstances
+    {
+        public static User LandigPageUser = new User()
+        {
+            Username = "mikekeefe1",
+            Password = "maverick",
+        };
+    }
+}

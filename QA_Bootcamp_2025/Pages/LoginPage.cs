@@ -7,6 +7,7 @@ using aUI.Automation.Executioners;
 using aUI.Automation.HelperObjects.Models;
 using aUI.Automation.HelperObjects;
 using static QA_Bootcamp_2025.Elements.LicenseAdministrationEnums;
+using QA_Bootcamp_2025.Data.Constants;
 
 
 namespace QA_Bootcamp_2025.Pages
@@ -14,12 +15,9 @@ namespace QA_Bootcamp_2025.Pages
     public class LoginPage : AuthenticableComponent<WebExecutioner>
     {
         private WebApp App { get; }
-        private ElementDefinition Username { get; }
-        private ElementDefinition Password { get; }
+        private ElementDefinition UsernameInput { get; }
+        private ElementDefinition PasswordInput { get; }
         private ElementDefinition LoginButton { get; }
-        private ElementDefinition IndentiFixImage { get; }
-        private ElementDefinition DirectHitImage { get; }
-        private ElementDefinition DirectShopImage { get; }
         private ElementDefinition DirectShopLink { get; }
         private ElementDefinition LicenseAdministrationTable { get; }
         private ElementDefinition SelectAllLicensesCheckBox { get; }
@@ -33,19 +31,13 @@ namespace QA_Bootcamp_2025.Pages
         public LoginPage(WebAppBase appBase) : base(appBase)
         {
             App = appBase as WebApp;
-            Username = new ElementDefinition(LoginPageEle.UserNameInput);
-            Password = new ElementDefinition(LoginPageEle.PasswordInput)
+            UsernameInput = new ElementDefinition(LoginElements.UserNameInput);
+            PasswordInput = new ElementDefinition(LoginElements.PasswordInput)
             {
                 Wait = WaitType.VISIBILITY
             };
-            LoginButton = new ElementDefinition(LoginPageEle.GoButton);
-            IndentiFixImage = new ElementDefinition(LoginPageEle.IndentiFixImage);
-            DirectHitImage = new ElementDefinition(LoginPageEle.DirectHitImage)
-            {
-                Wait = WaitType.CLICKABLE
-            };
-            DirectShopImage = new ElementDefinition(LoginPageEle.DirectShopImage);
-            DirectShopLink = new ElementDefinition(LoginPageEle.DirectShopLink);
+            LoginButton = new ElementDefinition(LoginElements.GoButton);
+            DirectShopLink = new ElementDefinition(LoginElements.DirectShopLink);
             LicenseAdministrationTable = new ElementDefinition(LicenseAdministrationElements.LicenseAdministratorTable);
             SelectAllLicensesCheckBox = new ElementDefinition(LicenseAdministrationElements.SelectAllLicensesCheckBox)
             {
@@ -54,16 +46,22 @@ namespace QA_Bootcamp_2025.Pages
             UpdateLicensesButton = new ElementDefinition(LicenseAdministrationElements.UpdateLicensesButton);
             ReleasedLicenseCountText = new ElementDefinition(LicenseAdministrationElements.ReleasedLiceseCountText);
             LicenseAdministratorDoneButton = new ElementDefinition(LicenseAdministrationElements.LicenseAdministratorDoneButton);
-            EditUserButton = new ElementDefinition(LoginPageEle.EditUserButton);
-            IdentifixSoleraLogo = new ElementDefinition(LoginPageEle.IdentifixSoleraIcon);
-            WrongCredentialsMessage = new ElementDefinition(LoginPageEle.WrongCredentialsMessage);
-            ShortPasswordMessage = new ElementDefinition(LoginPageEle.ShortPasswordMessage);
+            EditUserButton = new ElementDefinition(LoginElements.EditUserButton);
+            IdentifixSoleraLogo = new ElementDefinition(LoginElements.IdentifixSoleraIcon);
+            WrongCredentialsMessage = new ElementDefinition(LoginElements.WrongCredentialsMessage);
+            ShortPasswordMessage = new ElementDefinition(LoginElements.ShortPasswordMessage);
         }
         private void VerifyLandingPage()
         {
-            App.AssertElementIsDisplayed(IndentiFixImage, "The Identifix logo is displayed.");
-            App.AssertElementIsDisplayed(DirectHitImage, "The Direct-Hit logo is displayed");
-            App.AssertElementIsDisplayed(DirectShopImage, "The Direct-Shop logo is displayed");
+            var identifixImageEd = EnumUtils.DynamicToElementDefinition(LoginElements.BrandLogoImageDynamic, LoginConstants.Identifix);
+            var directHitImageEd = EnumUtils.DynamicToElementDefinition(LoginElements.BrandLogoImageDynamic, LoginConstants.DirectHit);
+            var directShopImageEd = EnumUtils.DynamicToElementDefinition(LoginElements.BrandLogoImageDynamic, LoginConstants.DirectShop);
+            identifixImageEd.Wait = WaitType.VISIBILITY;
+            directHitImageEd.Wait = WaitType.VISIBILITY;
+            directShopImageEd.Wait = WaitType.VISIBILITY;
+            App.AssertElementIsDisplayed(identifixImageEd, "The Identifix logo is displayed.");
+            App.AssertElementIsDisplayed(directHitImageEd, "The Direct-Hit logo is displayed");
+            App.AssertElementIsDisplayed(directShopImageEd, "The Direct-Shop logo is displayed");
             ActionResult clickDirectHitButtonResult = Executioner.Click(DirectShopLink);
             SolAssert.True(clickDirectHitButtonResult.Success, "The Direct-Hit button was clicked");
         }
@@ -83,8 +81,8 @@ namespace QA_Bootcamp_2025.Pages
                 try
                 {
                     App.AssertElementIsDisplayed(LoginButton, "Verify 'Main' page is fully displayed");
-                    App.FillField(Username, user.Username);
-                    App.FillField(Password, user.Password);
+                    App.FillField(UsernameInput, user.Username);
+                    App.FillField(PasswordInput, user.Password);
                     ActionResult loginButtonClickResult = Executioner.Click(LoginButton);
                     SolAssert.True(loginButtonClickResult.Success, "The Login button was clicked.");
                     VerifyLandingPage();
@@ -117,7 +115,7 @@ namespace QA_Bootcamp_2025.Pages
             bool solidUrl = environmentUrl.Contains("Default/LogOnIdentifix");
             if (solidUrl)
             {
-                ActionResult passwordResult = Executioner.WaitForElement(Password);
+                ActionResult passwordResult = Executioner.WaitForElement(PasswordInput);
                 bool passwordSuccess = passwordResult.Success;
                 return !passwordSuccess;
             }
@@ -126,23 +124,23 @@ namespace QA_Bootcamp_2025.Pages
                 return false;
             }
         }
-        public void SolidLogin(User user, bool validuser = true, bool shortPass = false)
+        public void SolidLogin(User user, bool validUser = true, bool shortPass = false)
         {
             try
             {
                 App.AssertElementIsDisplayed(LoginButton, "Verify 'Main' page is fully displayed");
-                App.FillField(Username, user.Username);
+                App.FillField(UsernameInput, user.Username);
                 ActionResult loginButtonClickResult = Executioner.Click(LoginButton);
                 SolAssert.True(loginButtonClickResult.Success, "The Login button was clicked.");
                 App.AssertElementIsDisplayed(EditUserButton, "The Edit User Button is displayed.");
-                App.AssertElementIsDisplayed(Password, "The Password field is displayed.");
-                App.FillField(Password, user.Password);
+                App.AssertElementIsDisplayed(PasswordInput, "The Password field is displayed.");
+                App.FillField(PasswordInput, user.Password);
                 loginButtonClickResult = Executioner.Click(LoginButton);
                 SolAssert.True(loginButtonClickResult.Success, "The Login button was clicked.");
                 VerifyLandingPage();
                 App.DashboardPage.DashboardPageIsDisplayed();
-                if (!validuser && !shortPass) LoginFailed();
-                if (shortPass && !validuser) LoginFailed(false, true);
+                if (!validUser && !shortPass) LoginFailed();
+                if (shortPass && !validUser) LoginFailed(false, true);
 
             }
             catch (NUnit.Framework.AssertionException)
@@ -168,12 +166,12 @@ namespace QA_Bootcamp_2025.Pages
         public void LoginFailed(bool wrongCredentials = true, bool shortPassword = false)
         {
             App.AssertElementIsDisplayed(IdentifixSoleraLogo, "The logo For Solera IdentiFix Is Displayed");
-            App.AssertElementIsDisplayed(Username, "The username field is displayed.");
+            App.AssertElementIsDisplayed(UsernameInput, "The username field is displayed.");
             App.AssertElementIsDisplayed(LoginButton, "The login button is displayed.");
             if (wrongCredentials) App.AssertElementIsDisplayed(WrongCredentialsMessage, "The wrong credentials message is displayed.");
             if (shortPassword)
             {
-                App.AssertElementIsDisplayed(Password, "The password field is displayed.");
+                App.AssertElementIsDisplayed(PasswordInput, "The password field is displayed.");
                 App.AssertElementIsDisplayed(ShortPasswordMessage, "The short password message is displayed.");
             }
         }

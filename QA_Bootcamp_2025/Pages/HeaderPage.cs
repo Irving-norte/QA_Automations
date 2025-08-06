@@ -10,11 +10,9 @@ namespace QA_Bootcamp_2025.Pages
     public class HeaderPage : WebComponent
     {
         private WebApp App { get; }
-        public ElementDefinition IconButtonDynamic { get; }
         public HeaderPage(WebAppBase appBase) : base(appBase)
         {
             App = appBase as WebApp;
-            IconButtonDynamic = new ElementDefinition(HeaderElements.IconButtonDynamic);
         }
         public void Logout()
         {

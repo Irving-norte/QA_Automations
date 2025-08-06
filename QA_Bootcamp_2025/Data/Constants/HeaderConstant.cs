@@ -14,9 +14,4 @@
         public const string Help = "Help";
         public const string Contact = "Contact";
     }
-    public class VehicleConstants
-    {
-        public const string VehicleSearch = "Vehicle Search";
-        public const string VehicleSelect = "Vehicle Select";
-    }
 }

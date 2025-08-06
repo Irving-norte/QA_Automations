@@ -11,7 +11,6 @@ namespace QA_Bootcamp_2025.Elements
             [EleType(AttributeType.XPATH)][EleValue("//tr[contains(@ng-repeat,'workInProgress')][last()]")] DashboardLastItem,
             [EleType(AttributeType.XPATH)][EleValue("//tr[contains(@id,'?')]")] DashboardItemDynamic,
             [EleType(AttributeType.XPATH)][EleValue("//tr[contains(@id,'?')]/td[?]")] DashboardItemInformationTextDynamic,
-            [EleType(AttributeType.XPATH)][EleValue("//i[contains(@class, 'fa-spinner')]")] ProgressSpinnerBar,
         }
     }
 }

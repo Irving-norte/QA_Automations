@@ -2,8 +2,10 @@
 using aUI.Automation.Enums;
 using aUI.Automation.HelperObjects;
 using QA_Bootcamp_2025.Data.Constants;
+using QA_Bootcamp_2025.Elements;
 using QA_Bootcamp_2025.Setup;
 using static QA_Bootcamp_2025.Elements.DashboardEnums;
+using static QA_Bootcamp_2025.Elements.LoadingEnums;
 
 namespace QA_Bootcamp_2025.Pages
 {
@@ -31,7 +33,7 @@ namespace QA_Bootcamp_2025.Pages
             {
                 Wait = WaitType.VISIBILITY
             };
-            ProgressSpinner = new ElementDefinition(DashboardElements.ProgressSpinnerBar)
+            ProgressSpinner = new ElementDefinition(LoadingElements.ProgressSpinnerBar)
             {
                 Wait = WaitType.VISIBILITY,
                 MaxWaitSeconds = Const.MediumTime

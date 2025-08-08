@@ -1,0 +1,59 @@
+﻿using aUI.Automation.BaseClasses;
+using aUI.Automation.Enums;
+using aUI.Automation.HelperObjects;
+using QA_Bootcamp_2025.Data.Constants;
+using QA_Bootcamp_2025.Objects;
+using QA_Bootcamp_2025.Setup;
+using static QA_Bootcamp_2025.Elements.VehicleHomePageEnums;
+
+namespace QA_Bootcamp_2025.Pages
+{
+    public class VehicleHomePage : WebComponent
+    {
+        private WebApp App { get; }
+        private ElementDefinition VehicleInfoLabel { get; }
+        private ElementDefinition KeywordCodeInput { get; }
+        private ElementDefinition SearchAllButton { get; }
+        public VehicleHomePage(WebAppBase appBase) : base(appBase)
+        {
+            App = appBase as WebApp;
+            VehicleInfoLabel = new ElementDefinition(VehicleHomePageElments.VehicleInfoLabel)
+            {
+                Wait = WaitType.VISIBILITY,
+                MaxWaitSeconds = Const.NormalTime
+            };
+            KeywordCodeInput = new ElementDefinition(VehicleHomePageElments.KeywordCodeInput)
+            {
+                Wait = WaitType.VISIBILITY,
+                MaxWaitSeconds = Const.NormalTime
+            };
+            SearchAllButton = new ElementDefinition(VehicleHomePageElments.SearchAllButton)
+            {
+                Wait = WaitType.CLICKABLE,
+                MaxWaitSeconds = Const.NormalTime
+            };
+        }
+        public void VehicleHomePageIsDisplayed(Vehicle vehicle)
+        {
+            ActionResult vehicleInfoLabelResult = Executioner.WaitForElement(VehicleInfoLabel);
+            SolAssert.True(vehicleInfoLabelResult.Success, "The vehicle label is displayed.");
+            //var vehicleCurrentText = vehicleInfoLabelResult.Text;
+            var vehicleCurrentText = vehicleInfoLabelResult.JSWebElement.Text;
+            var vehicleExpectedText = $"{vehicle.Year} {vehicle.Make} {vehicle.Model} {vehicle.Engine}";
+            SolAssert.TextContains(vehicleCurrentText, vehicleExpectedText);
+        }
+        public void SearchKeyword(string keyword)
+        {
+            ActionResult keywordInputResult = Executioner.WaitForElement(KeywordCodeInput);
+            SolAssert.True(keywordInputResult.Success, "The keyword input is displayed.");
+            KeywordCodeInput.DesiredValue = keyword;
+            KeywordCodeInput.VerifyChange = true;
+            keywordInputResult = Executioner.EnterText(KeywordCodeInput);
+            SolAssert.True(keywordInputResult.Success, "The keyword field was filled successfully.");
+            ActionResult searchAllButtonResult = Executioner.WaitForElement(SearchAllButton);
+            SolAssert.True(searchAllButtonResult.Success, "The search all button is displayed.");
+            ActionResult searchAllButtonClickResult = Executioner.Click(SearchAllButton);
+            SolAssert.True(searchAllButtonClickResult.Success, "The search all button was clicked successfully.");
+        }
+    }
+}

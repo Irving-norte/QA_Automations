@@ -55,5 +55,13 @@ namespace QA_Bootcamp_2025.Pages
             ActionResult searchAllButtonClickResult = Executioner.Click(SearchAllButton);
             SolAssert.True(searchAllButtonClickResult.Success, "The search all button was clicked successfully.");
         }
+        public void ClickOnQuickHitsTabs(string tabToClick)
+        {
+
+        }
+        public void ClickOnQuickHitsButtons(string buttonToClick)
+        {
+
+        }
     }
 }

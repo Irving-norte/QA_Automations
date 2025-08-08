@@ -32,5 +32,14 @@ namespace QA_Bootcamp_2025.Pages
             ActionResult menuItemClickResult = Executioner.Click(menuItemEd);
             SolAssert.True(menuItemClickResult.Success, $"The '{menuItem}' menu item was clicked.");
         }
+        public void ClickOnMenuHeader(string menuHeaderItem)
+        {
+            ElementDefinition headerItemEd = EnumUtils.DynamicToElementDefinition(HeaderElements.HeaderItemDynamic, menuHeaderItem);
+            headerItemEd.Wait = WaitType.CLICKABLE;
+            headerItemEd.MaxWaitSeconds = Const.MediumTime;
+            App.AssertElementIsDisplayed(headerItemEd, $"The {menuHeaderItem} header menu item is dipslayed.");
+            ActionResult headerItemClickResult = Executioner.Click(headerItemEd);
+            SolAssert.True(headerItemClickResult.Success, $"The {menuHeaderItem} header menu item was clicked successfully.");
+        }
     }
 }

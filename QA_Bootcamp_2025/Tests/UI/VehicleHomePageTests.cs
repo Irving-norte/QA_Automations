@@ -1,5 +1,6 @@
 ﻿using NUnit.Framework;
 using QA_Bootcamp_2025.Data;
+using QA_Bootcamp_2025.Data.Constants;
 using QA_Bootcamp_2025.Objects;
 using QA_Bootcamp_2025.Setup;
 
@@ -22,6 +23,10 @@ namespace QA_Bootcamp_2025.Tests.UI
             App.VehicleHomePage.VehicleHomePageIsDisplayed(vehicle);
             App.VehicleHomePage.SearchKeyword(keyword);
             App.LoadingPage.WaitLoadingSearchBar();
+            App.HeaderPage.ClickOnMenuHeader(HeaderConstants.Home);
+            App.VehicleHomePage.VehicleHomePageIsDisplayed(vehicle);
+            App.VehicleHomePage.ClickOnQuickHitsTabs(tabToClick);
+            App.VehicleHomePage.ClickOnQuickHitsButtons(buttonToClick);
         }
     }
 }

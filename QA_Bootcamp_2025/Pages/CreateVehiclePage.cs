@@ -12,10 +12,6 @@ namespace QA_Bootcamp_2025.Pages
     {
         private WebApp App { get; }
         private ElementDefinition VehicleSelectionTab { get; }
-        private ElementDefinition VehicleYearDropdown {  get; }
-        private ElementDefinition VehicleMakeDropdown {  get; }
-        private ElementDefinition VehicleModelDropdown {  get; }
-        private ElementDefinition VehicleEngineDropdown {  get; }
         private ElementDefinition VehicleSelectionButton {  get; }
         public CreateVehiclePage(WebAppBase appBase) : base(appBase)
         {
@@ -24,26 +20,6 @@ namespace QA_Bootcamp_2025.Pages
             {
                 Wait = WaitType.CLICKABLE,
                 MaxWaitSeconds = Const.MediumTime
-            };
-            VehicleYearDropdown = new ElementDefinition(CreateVehicleElements.VehicleYearDropdown)
-            {
-                Wait = WaitType.CLICKABLE,
-                MaxWaitSeconds = Const.NormalTime
-            };
-            VehicleMakeDropdown = new ElementDefinition(CreateVehicleElements.VehicleMakeDropdown)
-            {
-                Wait = WaitType.CLICKABLE,
-                MaxWaitSeconds = Const.NormalTime
-            };
-            VehicleModelDropdown = new ElementDefinition(CreateVehicleElements.VehicleModelDropdown)
-            {
-                Wait = WaitType.CLICKABLE,
-                MaxWaitSeconds = Const.NormalTime
-            };
-            VehicleEngineDropdown = new ElementDefinition(CreateVehicleElements.VehicleEngineDropdown)
-            {
-                Wait = WaitType.CLICKABLE,
-                MaxWaitSeconds = Const.NormalTime
             };
             VehicleSelectionButton = new ElementDefinition(CreateVehicleElements.VehicleSelectionButton)
             {
@@ -65,10 +41,9 @@ namespace QA_Bootcamp_2025.Pages
         }
         public void FillVehicleThroughDropDowns(Vehicle vehicle)
         {
-            VehicleYearDropdown.DesiredValue = vehicle.Year;
-            VehicleYearDropdown.VerifyChange = true;
-            ActionResult vehicleYearDropdownResult = Executioner.SelectDropdown(VehicleYearDropdown);
-            SolAssert.True(vehicleYearDropdownResult.Success, "The field was filled successfully");
+            ElementDefinition yearDropdownEd = 
+                EnumUtils.DynamicToElementDefinition(CreateVehicleElements.VehicleSelectionDropdownDynamic, CreateVehicleConstants.Year);
+            App.FillField(yearDropdownEd, vehicle.Year, isDropDown: true);
 
             VehicleMakeDropdown.DesiredValue = vehicle.Make;
             VehicleMakeDropdown.VerifyChange = true;

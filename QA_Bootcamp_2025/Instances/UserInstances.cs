@@ -12,8 +12,8 @@ namespace QA_Bootcamp_2025.Instances
         };
         public static User User30 = new User()
         {
-            Username = "DH5AUTOUSER30",
-            Password = "DH5AUXX30",
+            Username = "DH5AUTOUSER56",
+            Password = "DH5AUXX56",
             DHOnly = true
         };
     }

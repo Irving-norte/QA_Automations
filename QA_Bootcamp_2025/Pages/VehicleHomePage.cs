@@ -4,6 +4,7 @@ using aUI.Automation.HelperObjects;
 using QA_Bootcamp_2025.Data.Constants;
 using QA_Bootcamp_2025.Objects;
 using QA_Bootcamp_2025.Setup;
+using static QA_Bootcamp_2025.Elements.MainteinanceSchedullesEnums;
 using static QA_Bootcamp_2025.Elements.VehicleHomePageEnums;
 
 namespace QA_Bootcamp_2025.Pages
@@ -14,9 +15,15 @@ namespace QA_Bootcamp_2025.Pages
         private ElementDefinition VehicleInfoLabel { get; }
         private ElementDefinition KeywordCodeInput { get; }
         private ElementDefinition SearchAllButton { get; }
+        public ElementDefinition MainteinanceTab { get; }
         public VehicleHomePage(WebAppBase appBase) : base(appBase)
         {
             App = appBase as WebApp;
+            MainteinanceTab = new ElementDefinition(VehicleHomePageElments.MainteinanceTab)
+            {
+                Wait = WaitType.CLICKABLE,
+                MaxWaitSeconds = Const.LongTime
+            };
             VehicleInfoLabel = new ElementDefinition(VehicleHomePageElments.VehicleInfoLabel)
             {
                 Wait = WaitType.VISIBILITY,
@@ -53,6 +60,15 @@ namespace QA_Bootcamp_2025.Pages
             SolAssert.True(searchAllButtonResult.Success, "The search all button is displayed.");
             ActionResult searchAllButtonClickResult = Executioner.Click(SearchAllButton);
             SolAssert.True(searchAllButtonClickResult.Success, "The search all button was clicked successfully.");
+        }
+        public void ClickOnMainteinanceTab()
+        {
+            ActionResult mainteinanceSchedulleTabResult = Executioner.WaitForElement(MainteinanceTab);
+            SolAssert.True(mainteinanceSchedulleTabResult.Success, "The Mainteinance Schedulle tab is displayed.");
+
+            ActionResult mainteinanceSchedulleTabClickResult = Executioner.Click(MainteinanceTab);
+            SolAssert.True(mainteinanceSchedulleTabClickResult.Success, "The Mainteinance Schedulle tab was clicked successfully.");
+
         }
     }
 }

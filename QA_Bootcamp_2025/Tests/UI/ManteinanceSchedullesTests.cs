@@ -23,6 +23,11 @@ namespace QA_Bootcamp_2025.Tests.UI
             App.CreateVehiclePage.FillVehicleThroughDropDowns(vehicle);
             App.CreateVehiclePage.ClickSelectVehicleButton();
             App.VehicleHomePage.VehicleHomePageIsDisplayed(vehicle);
+            App.VehicleHomePage.ClickOnMainteinanceTab();
+            App.MainteinanceSchedullePage.VerifyMainteinanceSchedullePanelIsDisplayed();
+            App.MainteinanceSchedullePage.ClickOnMainteinanceSchedulleAnchor();
+
+
         }
     }
 }

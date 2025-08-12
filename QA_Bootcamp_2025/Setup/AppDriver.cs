@@ -44,6 +44,11 @@ namespace QA_Bootcamp_2025.Setup
             SolAssert.True(elementDefinitionResult.Success, message);
             return elementDefinitionResult;
         }
+        public void AssertElementDefinitionTextIsDesiredText(string expectedString, ElementDefinition elementToCompare)
+        {
+            string secondString = Executioner.GetText(elementToCompare).Text;
+            SolAssert.AreEqual(expectedString, secondString, $"String {expectedString} is equal to {secondString} ");
+        }
         /// <summary>
         /// Global Method i.e. Help to fill all the fields
         /// </summary>
@@ -111,7 +116,7 @@ namespace QA_Bootcamp_2025.Setup
             int randomNumber = new Random().Next(0, elementsList.Count);
             var elementToClickResult = elementsList[randomNumber];
             Executioner.ScrollElementIntoViewJS(elementToClickResult.JSWebElement);
-            elementToClickResult.JSWebElement.ElementDefinition.MaxWaitSeconds = Const.SmallLongTime;
+            elementToClickResult.JSWebElement.ElementDefinition.MaxWaitSeconds = Const.MediumTime;
             elementToClickResult.JSWebElement.ElementDefinition.Wait = WaitType.CLICKABLE;
             elementToClickResult.PlaceAction(ElementAction.WAIT_FOR_ELEMENT);
             ActionResult elementClickResult = elementToClickResult.PlaceAction(ElementAction.CLICK);

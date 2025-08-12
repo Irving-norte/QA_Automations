@@ -16,6 +16,8 @@ namespace QA_Bootcamp_2025.Pages
         private ElementDefinition KeywordCodeInput { get; }
         private ElementDefinition SearchAllButton { get; }
         public ElementDefinition MainteinanceTab { get; }
+
+        private ElementDefinition EstimatingTab { get; }
         public VehicleHomePage(WebAppBase appBase) : base(appBase)
         {
             App = appBase as WebApp;
@@ -37,6 +39,11 @@ namespace QA_Bootcamp_2025.Pages
             SearchAllButton = new ElementDefinition(VehicleHomePageElments.SearchAllButton)
             {
                 Wait = WaitType.CLICKABLE,
+                MaxWaitSeconds = Const.NormalTime
+            };
+            EstimatingTab = new ElementDefinition(VehicleHomePageElments.EstimatingTab)
+            {
+                Wait = WaitType.VISIBILITY,
                 MaxWaitSeconds = Const.NormalTime
             };
         }
@@ -70,5 +77,14 @@ namespace QA_Bootcamp_2025.Pages
             SolAssert.True(mainteinanceSchedulleTabClickResult.Success, "The Mainteinance Schedulle tab was clicked successfully.");
 
         }
+        public void ClickOnEstimatingTab()
+        {
+            ActionResult estimatingTabResult = Executioner.WaitForElement(EstimatingTab);
+            SolAssert.True(estimatingTabResult.Success, "The Estimating tab is displayed.");
+
+            ActionResult estimatingTabClickResult = Executioner.Click(EstimatingTab);
+            SolAssert.True(estimatingTabClickResult.Success, "The Estimating tab was clicked successfully.");
+        }
+
     }
 }

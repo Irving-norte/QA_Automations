@@ -16,6 +16,9 @@ namespace QA_Bootcamp_2025.Setup
         public readonly VehicleHomePage VehicleHomePage;
         public readonly LoadingPage LoadingPage;
         public readonly MainteinanceSchedullePage MainteinanceSchedullePage;
+        public readonly MainteinanceSchedulleTablePage MainteinanceSchedulleTablePage;
+        public readonly EstimatingPage EstimatingPage;
+        public readonly MotorPartsLaborPage MotorPartsLaborPage;
         public WebApp(WebExecutioner executioner) : base(executioner)
         {
             LoginPage = new LoginPage(this);
@@ -25,6 +28,9 @@ namespace QA_Bootcamp_2025.Setup
             VehicleHomePage = new VehicleHomePage(this);
             LoadingPage = new LoadingPage(this);
             MainteinanceSchedullePage = new MainteinanceSchedullePage(this);
+            MainteinanceSchedulleTablePage = new MainteinanceSchedulleTablePage(this);
+            EstimatingPage = new EstimatingPage(this);
+            MotorPartsLaborPage = new MotorPartsLaborPage(this);
 
         }
         public override AuthenticableComponent<WebExecutioner> AuthComponent => LoginPage;

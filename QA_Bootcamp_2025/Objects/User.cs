@@ -10,6 +10,7 @@ namespace QA_Bootcamp_2025.Objects
         public int Salid { get; set; }
         public bool Valid { get; set; }
         public bool RememberMe { get; set; }
+        public bool DHOnly { get; set; }
         public User()
         {
             Username = string.Empty;

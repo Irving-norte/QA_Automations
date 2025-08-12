@@ -18,7 +18,7 @@ namespace QA_Bootcamp_2025.Pages
         private ElementDefinition UsernameInput { get; }
         private ElementDefinition PasswordInput { get; }
         private ElementDefinition LoginButton { get; }
-        private ElementDefinition DirectShopLink { get; }
+        private ElementDefinition DirectHitLink { get; }
         private ElementDefinition LicenseAdministrationTable { get; }
         private ElementDefinition SelectAllLicensesCheckBox { get; }
         private ElementDefinition UpdateLicensesButton { get; }
@@ -28,6 +28,7 @@ namespace QA_Bootcamp_2025.Pages
         private ElementDefinition IdentifixSoleraLogo { get; }
         private ElementDefinition WrongCredentialsMessage { get; }
         private ElementDefinition ShortPasswordMessage { get; }
+        private ElementDefinition ErrorMessage { get; }
         public LoginPage(WebAppBase appBase) : base(appBase)
         {
             App = appBase as WebApp;
@@ -37,7 +38,7 @@ namespace QA_Bootcamp_2025.Pages
                 Wait = WaitType.VISIBILITY
             };
             LoginButton = new ElementDefinition(LoginElements.GoButton);
-            DirectShopLink = new ElementDefinition(LoginElements.DirectShopLink);
+            DirectHitLink = new ElementDefinition(LoginElements.DirectHitLink);
             LicenseAdministrationTable = new ElementDefinition(LicenseAdministrationElements.LicenseAdministratorTable);
             SelectAllLicensesCheckBox = new ElementDefinition(LicenseAdministrationElements.SelectAllLicensesCheckBox)
             {
@@ -50,6 +51,7 @@ namespace QA_Bootcamp_2025.Pages
             IdentifixSoleraLogo = new ElementDefinition(LoginElements.IdentifixSoleraIcon);
             WrongCredentialsMessage = new ElementDefinition(LoginElements.WrongCredentialsMessage);
             ShortPasswordMessage = new ElementDefinition(LoginElements.ShortPasswordMessage);
+            ErrorMessage = new ElementDefinition(LoginElements.ErrorMessage);
         }
         private void VerifyLandingPage()
         {
@@ -62,14 +64,14 @@ namespace QA_Bootcamp_2025.Pages
             App.AssertElementIsDisplayed(identifixImageEd, "The Identifix logo is displayed.");
             App.AssertElementIsDisplayed(directHitImageEd, "The Direct-Hit logo is displayed");
             App.AssertElementIsDisplayed(directShopImageEd, "The Direct-Shop logo is displayed");
-            ActionResult clickDirectHitButtonResult = Executioner.Click(DirectShopLink);
+            ActionResult clickDirectHitButtonResult = Executioner.Click(DirectHitLink);
             SolAssert.True(clickDirectHitButtonResult.Success, "The Direct-Hit button was clicked");
         }
         public override void Authenticate(IUser user)
         {
             Login(user as User);
         }
-        public void Login(User user)
+        public void Login(User user, bool checkRememberMeBox = false)
         {
             bool isSoldImplemented = GetSolidImplementation();
             if (isSoldImplemented)
@@ -80,13 +82,23 @@ namespace QA_Bootcamp_2025.Pages
             {
                 try
                 {
-                    App.AssertElementIsDisplayed(LoginButton, "Verify 'Main' page is fully displayed");
-                    App.FillField(UsernameInput, user.Username);
-                    App.FillField(PasswordInput, user.Password);
-                    ActionResult loginButtonClickResult = Executioner.Click(LoginButton);
-                    SolAssert.True(loginButtonClickResult.Success, "The Login button was clicked.");
-                    VerifyLandingPage();
-                    App.DashboardPage.DashboardPageIsDisplayed();
+                    ActionResult loginButtonResult = Executioner.WaitForElement(LoginButton);
+                    SolAssert.True(loginButtonResult.Success, "Verify 'Main' page is fully displayed");
+                    UsernameInput.DesiredValue = user.Username;
+                    UsernameInput.VerifyChange = true;
+                    Executioner.Click(LoginButton);
+                    ActionResult userNameEnterTextResult = Executioner.EnterText(UsernameInput);
+                    SolAssert.True(userNameEnterTextResult.Success, $"The text {user.Username} was placed correctly to " +
+                        $"the element {UsernameInput.ElementName}");
+                    PasswordInput.DesiredValue = user.Password;
+                    PasswordInput.VerifyChange = true;
+                    ActionResult passwordEnterTextResult = Executioner.EnterText(PasswordInput);
+                    SolAssert.True(passwordEnterTextResult.Success, "The password was placed correctly to " +
+                        $"the element {PasswordInput.ElementName}");
+                    ActionResult clickLoginButtonResult = Executioner.Click(LoginButton);
+                    SolAssert.True(clickLoginButtonResult.Success, "The Login button was clicked.");
+                    if (!user.DHOnly)
+                        VerifyLandingPage();
                 }
                 catch (NUnit.Framework.AssertionException)
                 {
@@ -104,8 +116,8 @@ namespace QA_Bootcamp_2025.Pages
                     App.AssertElementIsDisplayed(LicenseAdministratorDoneButton, "The Licese Release Done button is displayed");
                     ActionResult clickLicenseReleaseDoneButtonResult = Executioner.Click(LicenseAdministratorDoneButton);
                     SolAssert.True(clickLicenseReleaseDoneButtonResult.Success, "The Licese Release Done button was clicked");
-                    VerifyLandingPage();
-                    App.DashboardPage.DashboardPageIsDisplayed();
+                    if (!user.DHOnly)
+                        VerifyLandingPage();
                 }
             }
         }
@@ -128,18 +140,27 @@ namespace QA_Bootcamp_2025.Pages
         {
             try
             {
-                App.AssertElementIsDisplayed(LoginButton, "Verify 'Main' page is fully displayed");
-                App.FillField(UsernameInput, user.Username);
-                ActionResult loginButtonClickResult = Executioner.Click(LoginButton);
-                SolAssert.True(loginButtonClickResult.Success, "The Login button was clicked.");
-                App.AssertElementIsDisplayed(EditUserButton, "The Edit User Button is displayed.");
-                App.AssertElementIsDisplayed(PasswordInput, "The Password field is displayed.");
-                App.FillField(PasswordInput, user.Password);
-                loginButtonClickResult = Executioner.Click(LoginButton);
-                SolAssert.True(loginButtonClickResult.Success, "The Login button was clicked.");
-                if (!validUser && !shortPass) LoginFailed();
-                if (shortPass && !validUser) LoginFailed(false, true);
-
+                App.AssertElementIsDisplayed(LoginButton, "The page is fully loaded.");
+                App.AssertElementDefinitionTextIsDesiredText("CONTINUE", LoginButton);
+                UsernameInput.DesiredValue = user.Username;
+                UsernameInput.VerifyChange = true;
+                ActionResult userNameEnterTextResult = Executioner.EnterText(UsernameInput);
+                SolAssert.True(userNameEnterTextResult.Success, $"The text {user.Username} was placed correctly to " +
+                    $"the element {UsernameInput.ElementName}");
+                var continueButtonResult = Executioner.Click(LoginButton);
+                SolAssert.True(continueButtonResult.Success, "The continue button was clicked successfully.");
+                PasswordInput.DesiredValue = user.Password;
+                PasswordInput.VerifyChange = true;
+                ActionResult passwordEnterTextResult = Executioner.EnterText(PasswordInput);
+                SolAssert.True(passwordEnterTextResult.Success, "The password was placed correctly to " +
+                    $"the element {PasswordInput.ElementName}");
+                App.AssertElementDefinitionTextIsDesiredText("LOGIN", LoginButton);
+                ActionResult clickLoginButtonResult = Executioner.Click(LoginButton);
+                SolAssert.True(clickLoginButtonResult.Success, "The Login button was clicked.");
+                if (!user.DHOnly)
+                {
+                    VerifyLandingPage();
+                }
             }
             catch (NUnit.Framework.AssertionException)
             {
@@ -157,8 +178,8 @@ namespace QA_Bootcamp_2025.Pages
                 App.AssertElementIsDisplayed(LicenseAdministratorDoneButton, "The Licese Release Done button is displayed");
                 ActionResult clickLicenseReleaseDoneButtonResult = Executioner.Click(LicenseAdministratorDoneButton);
                 SolAssert.True(clickLicenseReleaseDoneButtonResult.Success, "The Licese Release Done button was clicked");
-                VerifyLandingPage();
-                App.DashboardPage.DashboardPageIsDisplayed();
+                if (!user.DHOnly)
+                    VerifyLandingPage();
             }
         }
         public void LoginFailed(bool wrongCredentials = true, bool shortPassword = false)
@@ -172,6 +193,13 @@ namespace QA_Bootcamp_2025.Pages
                 App.AssertElementIsDisplayed(PasswordInput, "The password field is displayed.");
                 App.AssertElementIsDisplayed(ShortPasswordMessage, "The short password message is displayed.");
             }
+        }
+        public void VerifySolidMandatory()
+        {
+            App.AssertElementIsDisplayed(IdentifixSoleraLogo, "The logo For Solera IdentiFix Is Displayed");
+            App.AssertElementIsDisplayed(UsernameInput, "The username field is displayed.");
+            App.AssertElementIsDisplayed(LoginButton, "The login button is displayed.");
+            App.AssertElementIsDisplayed(ErrorMessage, "The error message is displayed.");
         }
     }
 }

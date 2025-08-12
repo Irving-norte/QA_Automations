@@ -37,7 +37,6 @@ namespace QA_Bootcamp_2025.Pages
         {
             ActionResult vehicleInfoLabelResult = Executioner.WaitForElement(VehicleInfoLabel);
             SolAssert.True(vehicleInfoLabelResult.Success, "The vehicle label is displayed.");
-            //var vehicleCurrentText = vehicleInfoLabelResult.Text;
             var vehicleCurrentText = vehicleInfoLabelResult.JSWebElement.Text;
             var vehicleExpectedText = $"{vehicle.Year} {vehicle.Make} {vehicle.Model} {vehicle.Engine}";
             SolAssert.TextContains(vehicleCurrentText, vehicleExpectedText);

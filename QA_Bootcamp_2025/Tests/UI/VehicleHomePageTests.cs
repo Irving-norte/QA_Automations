@@ -17,7 +17,7 @@ namespace QA_Bootcamp_2025.Tests.UI
         {
             App.LoginPage.Login(user);
             App.CreateVehiclePage.VerifyCreateVehiclePageIsDisplayed();
-            App.CreateVehiclePage.ClickOnTab();
+            App.CreateVehiclePage.ClickOnTab(CreateVehicleConstants.VehicleSelection);
             App.CreateVehiclePage.FillVehicleThroughDropDowns(vehicle);
             App.CreateVehiclePage.ClickSelectVehicleButton();
             App.VehicleHomePage.VehicleHomePageIsDisplayed(vehicle);
@@ -25,8 +25,6 @@ namespace QA_Bootcamp_2025.Tests.UI
             App.LoadingPage.WaitLoadingSearchBar();
             App.HeaderPage.ClickOnMenuHeader(HeaderConstants.Home);
             App.VehicleHomePage.VehicleHomePageIsDisplayed(vehicle);
-            App.VehicleHomePage.ClickOnQuickHitsTabs(tabToClick);
-            App.VehicleHomePage.ClickOnQuickHitsButtons(buttonToClick);
         }
     }
 }

@@ -2,6 +2,7 @@
 using aUI.Automation.Enums;
 using aUI.Automation.Executioners;
 using aUI.Automation.HelperObjects;
+using QA_Bootcamp_2025.Data.Constants;
 using QA_Bootcamp_2025.Pages;
 
 namespace QA_Bootcamp_2025.Setup
@@ -104,6 +105,39 @@ namespace QA_Bootcamp_2025.Setup
             loadingEd.Wait = WaitType.INVISIBILITY;
             AssertElementIsDisplayed(loadingEd, "The progress spinner disappeared.");
             loadingEd.Wait = WaitType.VISIBILITY;
+        }
+        public ActionResult ClicOnRandomElementInList(List<ActionResult> elementsList, string assertMessage = "")
+        {
+            int randomNumber = new Random().Next(0, elementsList.Count);
+            var elementToClickResult = elementsList[randomNumber];
+            Executioner.ScrollElementIntoViewJS(elementToClickResult.JSWebElement);
+            elementToClickResult.JSWebElement.ElementDefinition.MaxWaitSeconds = Const.SmallLongTime;
+            elementToClickResult.JSWebElement.ElementDefinition.Wait = WaitType.CLICKABLE;
+            elementToClickResult.PlaceAction(ElementAction.WAIT_FOR_ELEMENT);
+            ActionResult elementClickResult = elementToClickResult.PlaceAction(ElementAction.CLICK);
+            SolAssert.True(elementClickResult.Success,
+                $"Verify {assertMessage} position {randomNumber}: {elementsList[randomNumber].Text} in list was clicked");
+            return elementToClickResult;
+        }
+        public void CloseNewTabsAndSwitchToMainTab()
+        {
+            var driver = Executioner.BrowserDriver.RawWebDriver;
+            var allWindows = driver.WindowHandles;
+            if (allWindows.Count > 1)
+            {
+                for (int i = allWindows.Count - 1; i > 0; i--)
+                {
+                    driver.SwitchTo().Window(allWindows[i]);
+                    driver.Close();
+                }
+            }
+            driver.SwitchTo().Window(allWindows[0]);
+        }
+        public void ChangeToiFrameWindow(ElementDefinition iFrameWindowEd)
+        {
+            var enumActionResult = Executioner.ActionControl(ElementAction.WAIT_FOR_ELEMENT, iFrameWindowEd);
+            var changeWindow = Executioner.SwitchTo(enumActionResult.JSWebElement);
+            SolAssert.True(changeWindow, "The window is now on the iFrame");
         }
     }
 }

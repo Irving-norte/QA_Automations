@@ -6,8 +6,8 @@ namespace QA_Bootcamp_2025.Elements
     {
         public enum CreateVehicleElements
         {
-            [EleType(AttributeType.XPATH)][EleValue("//li[contains(.,'VEHICLE SELECTION')]")] VehicleSelectionTab,
-            [EleType(AttributeType.XPATH)][EleValue("//select[@id='ddlVehicle?']")] VehicleSelectionDropdownDynamic,
+            [EleType(AttributeType.XPATH)][EleValue("//li[contains(.,'?')]")] VehicleSelectionTabDynamic,
+            [EleType(AttributeType.XPATH)][EleValue("//select[@id='ddlVehicle?' and count(option) >1]")] VehicleSelectionDropdownDynamic,
             [EleType(AttributeType.XPATH)][EleValue("//input[@id='btnSelectVehicle']")] VehicleSelectionButton,
         }
     }

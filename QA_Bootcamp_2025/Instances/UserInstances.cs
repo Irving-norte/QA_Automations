@@ -9,5 +9,10 @@ namespace QA_Bootcamp_2025.Instances
             Username = "mikekeefe1",
             Password = "maverick",
         };
+        public static User User30 = new User()
+        {
+            Username = "DH5AUTOUSER30",
+            Password = "DH5AUXX30"
+        };
     }
 }

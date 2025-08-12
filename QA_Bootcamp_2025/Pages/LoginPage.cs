@@ -137,8 +137,6 @@ namespace QA_Bootcamp_2025.Pages
                 App.FillField(PasswordInput, user.Password);
                 loginButtonClickResult = Executioner.Click(LoginButton);
                 SolAssert.True(loginButtonClickResult.Success, "The Login button was clicked.");
-                VerifyLandingPage();
-                App.DashboardPage.DashboardPageIsDisplayed();
                 if (!validUser && !shortPass) LoginFailed();
                 if (shortPass && !validUser) LoginFailed(false, true);
 

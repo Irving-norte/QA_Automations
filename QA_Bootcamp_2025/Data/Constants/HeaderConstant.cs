@@ -13,5 +13,7 @@
         public const string Reports = "Reports";
         public const string Help = "Help";
         public const string Contact = "Contact";
+        public const string Home = "HOME";
+        public const string Estimating = "ESTIMATING";
     }
 }

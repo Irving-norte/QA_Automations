@@ -1,6 +1,5 @@
 ﻿using NUnit.Framework;
 using QA_Bootcamp_2025.Instances;
-using System;
 namespace QA_Bootcamp_2025.Data
 {
     public class MotorsPartsLaborData

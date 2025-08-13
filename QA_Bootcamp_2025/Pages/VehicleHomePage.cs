@@ -4,7 +4,6 @@ using aUI.Automation.HelperObjects;
 using QA_Bootcamp_2025.Data.Constants;
 using QA_Bootcamp_2025.Objects;
 using QA_Bootcamp_2025.Setup;
-using static QA_Bootcamp_2025.Elements.MainteinanceSchedullesEnums;
 using static QA_Bootcamp_2025.Elements.VehicleHomePageEnums;
 
 namespace QA_Bootcamp_2025.Pages

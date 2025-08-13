@@ -9,7 +9,8 @@ namespace QA_Bootcamp_2025.Data
         {
             var user = UserInstances.User30;
             var vehicle = VehicleInstances.V2024SaturnIon2;
-            yield return new TestCaseData(user, vehicle)
+            var paths = PartsLaborPathsInstances.PartsLaborPaths;
+            yield return new TestCaseData(user, vehicle, paths)
                     .SetName("Motors_Parts_Labor__Is_Displayed")
                     .SetDescription("This test case covers that parts and labels are display correctly")
                     .SetProperty("TestCaseId", "C26284480");

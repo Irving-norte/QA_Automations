@@ -13,7 +13,7 @@ namespace QA_Bootcamp_2025.Tests.UI
         [Category("Smoke")]
         [Property("TestCaseId", "C26284480")]
 
-        public void Motors_Parts_Labor__Is_Displayed(User user, Vehicle vehicle)
+        public void Motors_Parts_Labor__Is_Displayed(User user, Vehicle vehicle, PartsLaborPaths paths)
         {
             App.LoginPage.Login(user);
             App.CreateVehiclePage.VerifyCreateVehiclePageIsDisplayed();
@@ -24,10 +24,12 @@ namespace QA_Bootcamp_2025.Tests.UI
             App.VehicleHomePage.ClickOnEstimatingTab();
             App.EstimatingPage.VerifyEstimatingPageIsDisplayed();
             App.EstimatingPage.ClickOnMotorsPartsLaborLink();
-            App.MotorPartsLaborPage.VerifyMotorPartsLaborPageIsDisplayed();
-            App.MotorPartsLaborPage.ClickOnBodyFrame();
-            App.MotorPartsLaborPage.ClickOnBodyPanels();
-            App.MotorPartsLaborPage.ClickOnDoorSystems();
+            App.MotorPartsLaborPage.ClickOnLinkTree(paths);
+            App.MotorPartsLaborPage.ClickOnFrontDoorImage();
+            App.MotorPartsLaborPage.ClickOnHandleOutsideItem();
+            App.MotorPartsLaborPage.ClickOnMuiBotton();
+            App.MotorPartsLaborPage.ClickOnMuiBotton02();
+            App.MotorPartsLaborPage.Logout();
         }
 
     }
